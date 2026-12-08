@@ -782,13 +782,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   window.claude={use:async n=>{await ready;return n==="db"?db:n==="user"?user:null}};
   function gate(html){const g=document.getElementById("authgate");g.innerHTML=html;g.hidden=false;return g}
   function showLogin(msg){
-    const g=gate(`<div class="authcard"><div class="authlogo"></div><h2>لوحة مشروع مطار الملك سلمان الدولي</h2><p>ادخل ببريدك وكلمة المرور. أول مرة؟ اكتب بريدك واختر كلمة مرور ثم اضغط «إنشاء حساب».</p>
+    const g=gate(`<div class="authcard"><div class="authlogo"></div><h2>لوحة مشروع مطار الملك سلمان الدولي</h2><p>هذه اللوحة خاصة بفريق المشروع المدعوين. ادخل ببريدك المضاف وكلمة المرور. أول مرة؟ اكتب بريدك المدعو واختر كلمة مرور ثم اضغط «إنشاء حساب».</p>
       <form id="authform"><label for="authemail">البريد الإلكتروني</label><input id="authemail" type="email" dir="ltr" required placeholder="name@nuss.sa" autocomplete="email">
       <label for="authpass">كلمة المرور</label><input id="authpass" type="password" dir="ltr" minlength="6" placeholder="6 أحرف على الأقل" autocomplete="current-password">
       <div class="authbtns"><button class="btn primary" type="submit" id="authin">دخول</button><button class="btn" type="button" id="authup">إنشاء حساب</button></div>
       <button class="authlink" type="button" id="authotp">بدلًا من ذلك: أرسل لي رابط دخول على البريد</button></form>
-      <p class="authmsg" id="authmsg">${msg||""}</p><button class="btn ghost" type="button" id="authback">متابعة الاطلاع بدون تسجيل دخول</button></div>`);
-    g.querySelector("#authback").onclick=()=>{g.hidden=true;if(!me)startGuest()};
+      <p class="authmsg" id="authmsg">${msg||""}</p></div>`);
     const lg=document.querySelector("header .logo");if(lg)g.querySelector(".authlogo").append(lg.cloneNode(true));
     const m=g.querySelector("#authmsg"),em=()=>g.querySelector("#authemail").value.trim().toLowerCase(),pw=()=>g.querySelector("#authpass").value;
     const busy=(b,on)=>{g.querySelectorAll("#authform button").forEach(x=>x.disabled=on)};
@@ -818,7 +817,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     resolveReady();
   }
   async function start(session){
-    if(!session){startGuest();return}
+    if(!session){showLogin("");return}
     const u=session.user;const {data:r,error}=await sb.rpc("bootstrap");
     if(error){showLogin("تعذّر الاتصال بقاعدة البيانات: "+error.message);return}
     role=r;if(!role){showNoAccess(u.email||"");return}
